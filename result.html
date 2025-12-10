@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="page-title">Detection Results</h2>
+
+<p class="detected-text"><strong>Detected:</strong> {{ detected }}</p>
+
+<div class="images-row">
+    <div class="img-card">
+        <h3>Original</h3>
+        <img src="/static/uploads/{{ original }}">
+    </div>
+
+    <div class="img-card">
+        <h3>Cartoonified</h3>
+        <img src="/static/uploads/{{ cartoon }}">
+    </div>
+
+    <div class="img-card">
+        <h3>Split Filter</h3>
+        <img src="/static/uploads/{{ split }}">
+    </div>
+</div>
+
+<a href="/" class="back-btn">Upload Another</a>
+
+{% endblock %}

@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+/* PAGE WRAPPER */
+.contact-section {
+    padding: 60px 0;
+    background: linear-gradient(135deg, #0e0f11 0%, #13161a 100%);
+}
+
+/* TITLE */
+.section-title {
+    text-align: center;
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 50px;
+    color: #00eaff;
+    text-shadow: 0 0 20px rgba(0, 238, 255, 0.4);
+}
+
+/* GRID LAYOUT */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* LEFT CARD */
+.left-section {
+    background: rgba(255, 255, 255, 0.04);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(0, 238, 255, 0.1);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(0, 238, 255, 0.08);
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* CONTACT INFO TITLES */
+.info-title {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #00eaff;
+}
+
+.left-section p {
+    color: #ccc;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+/* FORM INPUTS */
+.contact-input,
+.contact-textarea {
+    padding: 14px;
+    background: #0f1114;
+    border: 1px solid #1f2327;
+    border-radius: 10px;
+    color: #e0e0e0;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.contact-input:focus,
+.contact-textarea:focus {
+    border-color: #00eaff;
+    outline: none;
+    box-shadow: 0 0 8px rgba(0, 238, 255, 0.4);
+}
+
+/* BUTTON */
+.contact-btn {
+    padding: 14px;
+    background: #00eaff;
+    color: #0d0f11;
+    font-size: 17px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background: #0affff;
+    box-shadow: 0 0 15px rgba(0, 238, 255, 0.5);
+}
+
+/* MAP SECTION */
+.right-section iframe {
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(0, 238, 255, 0.08);
+    border: 1px solid rgba(0, 238, 255, 0.1);
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 900px) {
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+
+
+<section class="contact-section">
+
+    <h2 class="section-title">Contact <span style="color:#0affff;">Us</span></h2>
+
+    <div class="contact-wrapper">
+
+        <!-- LEFT SECTION -->
+        <div class="left-section">
+
+            <div style="margin-bottom: 25px;">
+                <h3 class="info-title">Get in Touch</h3>
+                <p>Email: <strong>support@example.com</strong></p>
+                <p>Phone: <strong>+91 98765 43210</strong></p>
+                <p>Address: <strong>Street No. 12, New Delhi, India</strong></p>
+            </div>
+
+            <form method="POST" action="/contact" style="display: flex; flex-direction: column; gap: 15px;">
+
+                <input type="text" name="name" placeholder="Your Name" required class="contact-input">
+                
+                <input type="email" name="email" placeholder="Email Address" required class="contact-input">
+
+                <textarea name="message" placeholder="Your Message" rows="5" required class="contact-textarea"></textarea>
+
+                <button type="submit" class="contact-btn">Send Message</button>
+            </form>
+        </div>
+
+        <!-- RIGHT SECTION — MAP -->
+        <div class="right-section">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.12345!2d77.123!3d28.654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cf123456789%3A0xabcdef123456!2sNew%20Delhi!5e0!3m2!1sen!2sin!4v1234567890" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

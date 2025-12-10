@@ -1,0 +1,562 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    :root {
+        --primary: #6366f1;
+        --primary-glow: rgba(99, 102, 241, 0.3);
+        --secondary: #8b5cf6;
+        --accent: #06b6d4;
+        --dark-bg: #0f172a;
+        --card-bg: rgba(30, 41, 59, 0.6);
+        --card-border: rgba(99, 102, 241, 0.2);
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+    }
+
+    body {
+        font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+        background: var(--dark-bg);
+        background-image: 
+            radial-gradient(at 40% 20%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+            radial-gradient(at 80% 80%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+        color: var(--text-primary);
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .page-wrapper {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        position: relative;
+    }
+    /* Header Section */
+    .header-section {
+        text-align: center;
+        margin-bottom: 60px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .title-container {
+        display: inline-block;
+        position: relative;
+    }
+
+    h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, var(--secondary) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin: 0;
+        position: relative;
+        letter-spacing: -0.5px;
+    }
+
+    .title-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, var(--secondary) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: blur(12px);
+        opacity: 0.5;
+        z-index: -1;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        margin-top: 15px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+        font-weight: 400;
+    }
+
+    .tech-badges {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+    }
+
+    .tech-badge {
+        background: rgba(99, 102, 241, 0.1);
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--primary);
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .tech-badge:hover {
+        background: rgba(99, 102, 241, 0.2);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.2);
+    }
+
+    .badge-icon {
+        font-size: 1.1rem;
+    }
+
+    /* Video Section */
+    .video-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 60px;
+        position: relative;
+        z-index: 1;
+    }
+
+    @media (max-width: 1024px) {
+        .video-section {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .video-card {
+        background: var(--card-bg);
+        border-radius: 24px;
+        padding: 25px;
+        backdrop-filter: blur(16px);
+        border: 1px solid var(--card-border);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .video-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    }
+
+    .video-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(99, 102, 241, 0.4);
+        box-shadow: 
+            0 20px 40px rgba(0, 0, 0, 0.4),
+            0 0 80px rgba(99, 102, 241, 0.1);
+    }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: white;
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0;
+    }
+
+    .card-subtitle {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        margin-top: 4px;
+    }
+
+    .video-container {
+        width: 100%;
+        aspect-ratio: 16/9;
+        overflow: hidden;
+        border-radius: 16px;
+        background: rgba(0, 0, 0, 0.3);
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .video-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .video-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.3s ease;
+    }
+
+    .video-container:hover img {
+        transform: scale(1.02);
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+        display: flex;
+        justify-content: space-around;
+        background: rgba(30, 41, 59, 0.8);
+        border-radius: 16px;
+        padding: 20px;
+        margin: 40px 0;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        z-index: 1;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        margin-top: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* Info Section */
+    .info-section {
+        background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+        border-radius: 24px;
+        padding: 50px;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        margin-top: 40px;
+    }
+
+    .info-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        right: -50%;
+        bottom: -50%;
+        background: radial-gradient(circle at 30% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+        z-index: -1;
+    }
+
+    .info-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .info-header h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--accent), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 0 0 15px 0;
+    }
+
+    .info-header p {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    .feature-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 25px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-5px);
+        border-color: var(--primary);
+    }
+
+    .feature-icon {
+        font-size: 2rem;
+        margin-bottom: 15px;
+        color: var(--primary);
+    }
+
+    .feature-card h3 {
+        font-size: 1.2rem;
+        color: var(--text-primary);
+        margin: 0 0 10px 0;
+    }
+
+    .feature-card p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* Footer Note */
+    .footer-note {
+        text-align: center;
+        margin-top: 60px;
+        padding: 20px;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Animation Classes */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-in {
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    .delay-1 { animation-delay: 0.2s; opacity: 0; }
+    .delay-2 { animation-delay: 0.4s; opacity: 0; }
+    .delay-3 { animation-delay: 0.6s; opacity: 0; }
+
+</style>
+
+<!-- Background Orbs -->
+<div class="background-orb orb-1"></div>
+<div class="background-orb orb-2"></div>
+
+<div class="page-wrapper">
+
+    <!-- Header Section -->
+    <div class="header-section animate-fade-in">
+        <div class="title-container">
+            <h1>Real-Time Vision AI</h1>
+            <div class="title-glow">Real-Time Vision AI</div>
+        </div>
+        <p class="subtitle">
+            Advanced computer vision system featuring dual-stream processing with 
+            YOLOv8 object detection and neural style transfer
+        </p>
+        
+        <div class="tech-badges">
+            <div class="tech-badge">
+                <span class="badge-icon">⚡</span> YOLOv8 Neural Network
+            </div>
+            <div class="tech-badge">
+                <span class="badge-icon">🎨</span> Real-time Stylization
+            </div>
+            <div class="tech-badge">
+                <span class="badge-icon">🔮</span> Dual-stream Processing
+            </div>
+            <div class="tech-badge">
+                <span class="badge-icon">🚀</span> Low-latency Pipeline
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar animate-fade-in delay-1">
+        <div class="stat-item">
+            <div class="stat-value">60</div>
+            <div class="stat-label">FPS Processing</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">80+</div>
+            <div class="stat-label">Object Classes</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">&lt;30ms</div>
+            <div class="stat-label">Latency</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">HD</div>
+            <div class="stat-label">Video Quality</div>
+        </div>
+    </div>
+
+    <!-- Video Section -->
+    <div class="video-section">
+        <!-- Detection Card -->
+        <div class="video-card animate-fade-in delay-1">
+            <div class="card-header">
+                <div class="card-icon">
+                    🔍
+                </div>
+                <div>
+                    <h3 class="card-title">Intelligent Detection</h3>
+                    <p class="card-subtitle">YOLOv8-powered object recognition</p>
+                </div>
+            </div>
+            <div class="video-container">
+                <img src="{{ url_for('video_feed', filter='normal') }}" 
+                     alt="Live Object Detection Feed"
+                     loading="eager">
+            </div>
+            <div style="margin-top: 20px; font-size: 0.9rem; color: var(--text-secondary);">
+                Real-time detection with confidence scoring and bounding boxes
+            </div>
+        </div>
+
+        <!-- Sketch Card -->
+        <div class="video-card animate-fade-in delay-2">
+            <div class="card-header">
+                <div class="card-icon">
+                    🎨
+                </div>
+                <div>
+                    <h3 class="card-title">Artistic Vision</h3>
+                    <p class="card-subtitle">Neural style transformation</p>
+                </div>
+            </div>
+            <div class="video-container">
+                <img src="{{ url_for('sketch_feed') }}" 
+                     alt="Live Sketch Transformation"
+                     loading="eager">
+            </div>
+            <div style="margin-top: 20px; font-size: 0.9rem; color: var(--text-secondary);">
+                Adaptive edge detection and artistic rendering pipeline
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Section -->
+    <div class="info-section animate-fade-in delay-3">
+        <div class="info-header">
+            <h2>How It Works</h2>
+            <p>Advanced computer vision pipeline combining state-of-the-art detection with creative neural processing</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>Neural Detection</h3>
+                <p>YOLOv8 processes frames in real-time, identifying objects with precision using deep learning algorithms trained on millions of images.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Parallel Processing</h3>
+                <p>Dual-stream architecture enables simultaneous object detection and artistic transformation without performance degradation.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎭</div>
+                <h3>Style Transfer</h3>
+                <p>Advanced computer vision algorithms transform standard video into artistic sketches using adaptive thresholding and edge detection.</p>
+            </div>git remote add origin https://github.com/beautymajumder06-crypto/object.git
+
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <div style="background: rgba(99, 102, 241, 0.1); padding: 20px; border-radius: 16px; border: 1px solid rgba(99, 102, 241, 0.3);">
+                <p style="margin: 0; color: var(--text-secondary); font-size: 1rem;">
+                    <strong style="color: var(--primary);">Perfect for:</strong> 
+                    AI research • Security systems • Creative applications • Educational tools • Interactive installations
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        Real-Time Vision AI System • Powered by Flask & OpenCV • Processing frames at 60 FPS
+    </div>
+
+</div>
+
+<!-- Add smooth scrolling -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.animate-fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add hover effect to video cards
+        document.querySelectorAll('.video-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+
+{% endblock %}

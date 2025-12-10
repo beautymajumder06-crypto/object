@@ -1,0 +1,430 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 60px;
+    /* Updated background to include the image */
+    background-color: #0b0f1c; /* Base color */
+    background-image: url("https://thumbs.dreamstime.com/b/vector-abstract-futuristic-high-speed-illustration-digital-technology-colorful-background-concept-129976555.jpg");
+    background-size: cover; 
+}
+
+/* Optional: Add a subtle overlay to ensure text readability over the background image */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+   
+}
+
+/* Give the content higher z-index so it sits above the overlay */
+.hero-left, .hero-right {
+    z-index: 3;
+}
+
+.hero-left {
+    flex: 1;
+}
+
+.hero-left h1 {
+    font-size: 3.6rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.hero-left p {
+    font-size: 1.2rem;
+    color: #b7c3d0;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    max-width: 480px;
+}
+
+.btn-start {
+    display: inline-block;
+    padding: 14px 35px;
+    background: linear-gradient(90deg,#00d1ff,#0078ff);
+    color: white;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 145, 255, 0.4);
+}
+
+.btn-start:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(0, 145, 255, 0.6);
+}
+
+.hero-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+    .btn-start {
+        padding: 18px 45px;
+        background: linear-gradient(135deg, #00eaff, #0088ff);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 18px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0,234,255,0.3);
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-start:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(0,234,255,0.5);
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin: 60px 0;
+    }
+
+    .feature-card {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        padding: 35px;
+        border-radius: 16px;
+        border: 1px solid #2a2a3e;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, #00eaff, #00ff88);
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+        border-color: #00eaff;
+        box-shadow: 0 15px 40px rgba(0,234,255,0.2);
+    }
+
+    .feature-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .feature-icon {
+        font-size: 48px;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    .feature-card h3 {
+        color: #00eaff;
+        font-size: 24px;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .feature-card p {
+        color: #aaa;
+        line-height: 1.7;
+        font-size: 15px;
+    }
+
+    .stats-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+        margin: 60px 0;
+        text-align: center;
+    }
+
+    .stat-box {
+        background: #16213e;
+        padding: 30px;
+        border-radius: 12px;
+        border: 1px solid #2a2a3e;
+    }
+
+    .stat-number {
+        font-size: 42px;
+        color: #00eaff;
+        font-weight: 600;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .stat-label {
+        color: #999;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .how-it-works {
+        margin: 80px 0;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 38px;
+        color: #00eaff;
+        margin-bottom: 50px;
+        font-weight: 600;
+    }
+
+    .steps-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        position: relative;
+    }
+
+    .step {
+        text-align: center;
+        position: relative;
+    }
+
+    .step-number {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #00eaff, #0088ff);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: 600;
+        margin: 0 auto 20px;
+        box-shadow: 0 10px 30px rgba(0,234,255,0.3);
+    }
+
+    .step h4 {
+        color: #fff;
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .step p {
+        color: #aaa;
+        line-height: 1.6;
+    }
+
+    .tech-stack {
+        background: #16213e;
+        padding: 50px;
+        border-radius: 16px;
+        margin: 60px 0;
+        border: 1px solid #2a2a3e;
+    }
+
+    .tech-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 30px;
+    }
+
+    .tech-badge {
+        background: #1a1a2e;
+        padding: 12px 24px;
+        border-radius: 30px;
+        border: 1px solid #00eaff;
+        color: #00eaff;
+        font-weight: 500;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+
+    .tech-badge:hover {
+        background: #00eaff;
+        color: #000;
+        transform: scale(1.05);
+    }
+
+    .cta-section {
+        text-align: center;
+        padding: 60px 20px;
+        background: linear-gradient(135deg, #1a1a2e 0%, #0a0a0a 100%);
+        border-radius: 20px;
+        margin-top: 60px;
+    }
+
+    .cta-section h2 {
+        font-size: 36px;
+        color: #fff;
+        margin-bottom: 20px;
+    }
+
+    .cta-section p {
+        font-size: 18px;
+        color: #bbb;
+        margin-bottom: 30px;
+    }
+
+    @media (max-width: 768px) {
+        .hero-section h1 {
+            font-size: 36px;
+        }
+        
+        .hero-section .tagline {
+            font-size: 18px;
+        }
+
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="hero-section">
+    <div class="hero-left">
+        <h1>AI Object Detection</h1>
+        <p>Experience real-time computer vision with advanced AI models. Detect, analyze, and visualize objects instantly.</p>
+        <a href="/detect" class="btn-start">Start Detection →</a>
+    </div>
+
+    <div class="hero-right">
+        <div class="hero-bg-card"></div>
+    </div>
+</div>
+
+
+
+
+<div class="stats-section">
+    <div class="stat-box">
+        <span class="stat-number">99%</span>
+        <span class="stat-label">Accuracy Rate</span>
+    </div>
+    <div class="stat-box">
+        <span class="stat-number">80+</span>
+        <span class="stat-label">Object Classes</span>
+    </div>
+    <div class="stat-box">
+        <span class="stat-number">30 FPS</span>
+        <span class="stat-label">Real-Time Speed</span>
+    </div>
+    <div class="stat-box">
+        <span class="stat-number">24/7</span>
+        <span class="stat-label">Always Available</span>
+    </div>
+</div>
+
+<div class="features-grid">
+    <div class="feature-card">
+        <span class="feature-icon">🎯</span>
+        <h3>Real-Time Detection</h3>
+        <p>Process video streams instantly with YOLOv8's state-of-the-art neural network. Detect multiple objects simultaneously with bounding boxes and confidence scores.</p>
+    </div>
+    
+    <div class="feature-card">
+        <span class="feature-icon">🎨</span>
+        <h3>Cartoon Mode</h3>
+        <p>Transform your video feed into stylized cartoon visuals while maintaining object detection accuracy. Perfect for creative applications and demonstrations.</p>
+    </div>
+    
+    <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <h3>Split View Analysis</h3>
+        <p>Compare original and processed feeds side-by-side. Analyze detection performance and understand how the AI interprets your video stream.</p>
+    </div>
+    
+    <div class="feature-card">
+        <span class="feature-icon">⚡</span>
+        <h3>High Performance</h3>
+        <p>Optimized for speed without sacrificing accuracy. Runs efficiently on various hardware configurations with adaptive processing.</p>
+    </div>
+    
+    <div class="feature-card">
+        <span class="feature-icon">🔍</span>
+        <h3>80+ Object Classes</h3>
+        <p>Detect people, vehicles, animals, household items, and more. Trained on the comprehensive COCO dataset for maximum versatility.</p>
+    </div>
+    
+    <div class="feature-card">
+        <span class="feature-icon">🌐</span>
+        <h3>Web-Based Interface</h3>
+        <p>No installation required. Access powerful AI detection directly from your browser with an intuitive, modern interface.</p>
+    </div>
+    <div class="feature-card">
+    <span class="feature-icon">🧩</span>
+    <h3>Multiple Filters</h3>
+    <p>Apply neon, glow, grayscale, edge-mapping, and advanced visual effects to enhance the detection feed in real time.</p>
+</div>
+
+<div class="feature-card">
+    <span class="feature-icon">🔐</span>
+    <h3>Secure Processing</h3>
+    <p>Your video stream stays local and never leaves your device. All processing occurs directly in your browser or server.</p>
+</div>
+
+</div>
+
+<div class="how-it-works">
+    <h2 class="section-title">How It Works</h2>
+    <div class="steps-container">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h4>Connect Camera</h4>
+            <p>Grant camera permission and select your video source for live detection.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h4>AI Processing</h4>
+            <p>YOLOv8 analyzes each frame, identifying objects with precision and speed.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h4>Visual Feedback</h4>
+            <p>See real-time bounding boxes, labels, and confidence scores on your screen.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">4</div>
+            <h4>Customize View</h4>
+            <p>Toggle between detection modes, cartoon effects, and split-view comparison.</p>
+        </div>
+    </div>
+</div>
+
+<div class="tech-stack">
+    <h2 class="section-title">Built With Cutting-Edge Technology</h2>
+    <div class="tech-grid">
+        <span class="tech-badge">YOLOv8</span>
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">Flask</span>
+        <span class="tech-badge">OpenCV</span>
+        <span class="tech-badge">PyTorch</span>
+        <span class="tech-badge">Computer Vision</span>
+        <span class="tech-badge">Deep Learning</span>
+        <span class="tech-badge">Real-Time AI</span>
+    </div>
+</div>
+
+<div class="cta-section">
+    <h2>Ready to Experience AI Vision?</h2>
+    <p>Start detecting objects in real-time with our powerful YOLOv8-powered platform</p>
+    <a href="/detect" class="btn-start">Launch Detection →</a>
+</div>
+
+{% endblock %}    
